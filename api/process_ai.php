@@ -285,6 +285,8 @@ function textToVoice($text, $apiKey) {
     // Auto-detect language
     $isHindi = preg_match('/[\x{0900}-\x{097F}]/u', $text);
     $langCode = $isHindi ? 'hi' : 'en';
+    $cloudLang  = $isHindi ? 'hi-IN' : 'en-IN';
+    $cloudVoice = $isHindi ? 'hi-IN-Wavenet-D' : 'en-IN-Wavenet-D';
 
     // ── OPTION 1: Google Cloud TTS (Wavenet quality) — only try if TTS-specific key configured ─
     $ttsDedicatedKey = getenv('GOOGLE_TTS_KEY') ?: ''; // separate TTS key env var

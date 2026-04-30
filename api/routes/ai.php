@@ -253,7 +253,7 @@ if ($action === 'generate_product' && $method === 'POST') {
 }
 
 // ─── TEST GEMINI API ───
-if ($action === 'ai' && $sub === 'test_ai') {
+if ($action === 'test_ai') {
     $pdo = db();
     try { $pdo->exec('ALTER TABLE ai_logs ADD COLUMN error_message TEXT'); } catch(Exception $x){}
     

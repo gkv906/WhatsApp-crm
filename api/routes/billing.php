@@ -75,10 +75,13 @@ if ($method === 'GET') {
         }
         $gstAmt = round($subtotal * $gstRate / 100);
         $total  = $subtotal + $gstAmt;
+        $formattedSubtotal = number_format($subtotal, 2);
+        $formattedGst      = number_format($gstAmt, 2);
+        $formattedTotal    = number_format($total, 2);
 
         // Output HTML (printable as PDF)
         header('Content-Type: text/html; charset=utf-8');
-        echo generateInvoiceHTML($billing, $customer, $items, $invoiceNo, $date, $subtotal, $gstAmt, $gstRate, $total);
+        echo generateInvoiceHTML($billing, $customer, $items, $invoiceNo, $date, $subtotal, $gstAmt, $gstRate, $total, $formattedSubtotal, $formattedGst, $formattedTotal);
         exit;
     }
 
@@ -104,7 +107,10 @@ if ($method === 'POST') {
     json_ok($pdo->query('SELECT * FROM billing_settings WHERE id=1')->fetch());
 }
 
-function generateInvoiceHTML($billing, $customer, $items, $invoiceNo, $date, $subtotal, $gstAmt, $gstRate, $total) {
+function generateInvoiceHTML($billing, $customer, $items, $invoiceNo, $date, $subtotal, $gstAmt, $gstRate, $total, $formattedSubtotal = null, $formattedGst = null, $formattedTotal = null) {
+    $formattedSubtotal = $formattedSubtotal ?? number_format($subtotal, 2);
+    $formattedGst      = $formattedGst      ?? number_format($gstAmt, 2);
+    $formattedTotal    = $formattedTotal    ?? number_format($total, 2);
     $logo = !empty($billing['company_logo']) ? '<img src="' . htmlspecialchars($billing['company_logo']) . '" style="height:70px;object-fit:contain;">' : '';
     $companyName = htmlspecialchars($billing['company_name'] ?? 'Your Company');
     $address     = nl2br(htmlspecialchars($billing['company_address'] ?? ''));
@@ -199,7 +205,7 @@ function generateInvoiceHTML($billing, $customer, $items, $invoiceNo, $date, $su
       </div>
       <div class="bill-to" style="text-align:right;">
         <h3>Payment Status</h3>
-        <p><strong style="color:#22c55e;">✓ Pending</strong><br>
+        <p><strong style="color:#f59e0b;">⏳ Pending</strong><br>
         <span style="font-size:12px;">Please pay within 7 days</span></p>
       </div>
     </div>
@@ -220,15 +226,15 @@ function generateInvoiceHTML($billing, $customer, $items, $invoiceNo, $date, $su
     <div class="totals">
       <div class="totals-row">
         <span>Subtotal</span>
-        <span>₹{$subtotal}</span>
+        <span>₹{$formattedSubtotal}</span>
       </div>
       <div class="totals-row">
         <span>GST ({$gstRate}%) <span class="gst-badge">CGST+SGST</span></span>
-        <span>₹{$gstAmt}</span>
+        <span>₹{$formattedGst}</span>
       </div>
       <div class="totals-row total">
         <span>Total</span>
-        <span>₹{$total}</span>
+        <span>₹{$formattedTotal}</span>
       </div>
     </div>
   </div>

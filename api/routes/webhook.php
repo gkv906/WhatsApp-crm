@@ -35,11 +35,11 @@ function getLocalMedia($mediaId, $token) {
     
     // 3. Save locally
     $ext = 'bin';
-    if (str_contains($mime, 'image/jpeg')) $ext = 'jpg';
-    if (str_contains($mime, 'image/png')) $ext = 'png';
-    if (str_contains($mime, 'video/mp4')) $ext = 'mp4';
-    if (str_contains($mime, 'audio/')) $ext = 'ogg';
-    if (str_contains($mime, 'image/webp')) $ext = 'webp';
+    if (strpos($mime, 'image/jpeg') !== false) $ext = 'jpg';
+    if (strpos($mime, 'image/png') !== false) $ext = 'png';
+    if (strpos($mime, 'video/mp4') !== false) $ext = 'mp4';
+    if (strpos($mime, 'audio/') !== false) $ext = 'ogg';
+    if (strpos($mime, 'image/webp') !== false) $ext = 'webp';
     
     $filename = "rec_{$mediaId}." . $ext;
     $uploadDir = dirname(__DIR__, 2) . '/api/uploads/';
