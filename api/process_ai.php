@@ -75,41 +75,62 @@ function callGemini($apiKey, $parts, $systemPrompt = '', $jsonMode = false) {
 }
 
 
-// ─── HELPER: Search product catalogue by text keywords ─────────────────────
+// ─── HELPER: RGB to nearest color name ──────────────────────────────────────
+function rgbToColorName($r, $g, $b) {
+    $map = [
+        'red'    =>[220,50,50],'pink'   =>[255,100,150],'orange' =>[255,140,0],
+        'yellow' =>[255,220,0],'green'  =>[50,180,50],  'blue'   =>[50,100,220],
+        'purple' =>[150,50,200],'maroon'=>[128,0,0],    'navy'   =>[0,0,128],
+        'white'  =>[255,255,255],'black'=>[20,20,20],   'grey'   =>[150,150,150],
+        'golden' =>[218,165,32],'cream' =>[255,253,208],'teal'   =>[0,128,128],
+        'brown'  =>[139,90,43],'magenta'=>[255,0,200],
+    ];
+    $best='unknown'; $minD=PHP_INT_MAX;
+    foreach($map as $name=>$rgb){
+        $d=abs($r-$rgb[0])+abs($g-$rgb[1])+abs($b-$rgb[2]);
+        if($d<$minD){$minD=$d;$best=$name;}
+    }
+    return $best;
+}
+
+// ─── HELPER: Search product catalogue with relevance scoring ────────────────
 function searchCatalogue($pdo, $keywords) {
     try {
-        $words = array_filter(explode(' ', strtolower($keywords)));
-        
-        // --- EXACT SKU CHECK FIRST ---
-        // If the user provided an exact SKU in their message, prioritize it!
+        $words = array_values(array_filter(array_map('trim', explode(' ', strtolower($keywords)))));
+
+        // EXACT SKU CHECK FIRST
         foreach ($words as $word) {
             $stmt = $pdo->prepare('SELECT sku, name, price, stock, color, main_image, gallery_images, video, description FROM product_info WHERE active=1 AND LOWER(sku)=? LIMIT 1');
             $stmt->execute([$word]);
             $exactMatch = $stmt->fetchAll();
-            if (!empty($exactMatch)) {
-                return $exactMatch; // Return the exact SKU immediately!
-            }
+            if (!empty($exactMatch)) return $exactMatch;
         }
-        
-        // --- FALLBACK TO KEYWORD SEARCH ---
-        $conditions = [];
-        $params = [];
-        foreach ($words as $word) {
-            if (strlen($word) < 3) continue;
-            $conditions[] = '(LOWER(name) LIKE ? OR LOWER(description) LIKE ? OR LOWER(sku) LIKE ? OR LOWER(color) LIKE ?)';
-            $likeWord = "%$word%";
-            $params = array_merge($params, [$likeWord, $likeWord, $likeWord, $likeWord]);
-        }
-        if (empty($conditions)) return [];
 
-        $sql = 'SELECT sku, name, price, stock, color, main_image, gallery_images, video, description 
-                FROM product_info WHERE active=1 AND (' . implode(' OR ', $conditions) . ') LIMIT 5';
-        $stmt = $pdo->prepare($sql);
-        $stmt->execute($params);
-        return $stmt->fetchAll();
-    } catch (Exception $e) {
-        return [];
-    }
+        // SCORED FULL CATALOGUE SCAN — color=5, sku=3, name=3, desc=1
+        $allStmt = $pdo->query('SELECT sku, name, price, stock, color, main_image, gallery_images, video, description FROM product_info WHERE active=1 LIMIT 500');
+        $allProducts = $allStmt->fetchAll();
+        if (empty($allProducts)) return [];
+
+        $scored = [];
+        foreach ($allProducts as $p) {
+            $score = 0;
+            $pColor = strtolower($p['color'] ?? '');
+            $pName  = strtolower($p['name']  ?? '');
+            $pDesc  = strtolower($p['description'] ?? '');
+            $pSku   = strtolower($p['sku']   ?? '');
+            foreach ($words as $word) {
+                if (strlen($word) < 3) continue;
+                if (strpos($pColor, $word) !== false) $score += 5;
+                if (strpos($pSku,   $word) !== false) $score += 3;
+                if (strpos($pName,  $word) !== false) $score += 3;
+                if (strpos($pDesc,  $word) !== false) $score += 1;
+            }
+            if ($score > 0) { $p['_score'] = $score; $scored[] = $p; }
+        }
+        if (empty($scored)) return [];
+        usort($scored, function($a,$b){ return $b['_score']-$a['_score']; });
+        return array_slice($scored, 0, 5);
+    } catch (Exception $e) { return []; }
 }
 
 // ─── HELPER: Build product result reply (text summary) ─────────────────────
@@ -173,7 +194,7 @@ function sendWhatsAppVideo($to, $videoUrl, $caption, $token, $phoneId) {
     curl_close($ch);
 }
 
-// ─── HELPER: STEP 1 — Send main photo + product detail card ─────────────────
+// ─── HELPER: Send product — main + ALL gallery + video + detail card ───────
 function sendProductsAsMedia($products, $to, $token, $phoneId, $pdo = null, $convId = null, $waUserId = null) {
     $protocol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
     $host = !empty($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST']
@@ -181,56 +202,91 @@ function sendProductsAsMedia($products, $to, $token, $phoneId, $pdo = null, $con
     $baseUrl = "{$protocol}://{$host}";
 
     foreach ($products as $p) {
-        // Caption: name + price + SKU only (short & clean)
-        $caption  = "*{$p['name']}*\n";
-        $caption .= "🏷 SKU: {$p['sku']} | 💰 ₹" . number_format($p['price'], 0);
+        $caption  = "*{$p['name']}*
+";
+        $caption .= "SKU: {$p['sku']} | Rs." . number_format($p['price'], 0);
+        if (!empty($p['color'])) $caption .= " | " . mb_substr($p['color'], 0, 60);
 
-        // ── SEND MAIN PHOTO ONLY ──────────────────────────────────────────────
+        // 1. MAIN PHOTO with caption
         if (!empty($p['main_image'])) {
-            $imgUrl = strpos($p['main_image'], 'http') === 0 ? $p['main_image'] : $baseUrl . '/' . ltrim($p['main_image'], '/');
+            $imgUrl = strpos($p['main_image'],'http')===0 ? $p['main_image'] : $baseUrl.'/'.ltrim($p['main_image'],'/');
             sendWhatsAppImage($to, $imgUrl, $caption, $token, $phoneId);
             if ($pdo && $convId && $waUserId) {
                 $mid = bin2hex(random_bytes(16));
-                $pdo->prepare('INSERT INTO messages (id, conversation_id, customer_id, meta_message_id, direction, type, body, payload, status) VALUES (?,?,?,?,?,?,?,?,?)')
-                   ->execute([$mid, $convId, $waUserId, "ai_img_{$mid}", 'outbound', 'image', $imgUrl, json_encode(['caption'=>$caption,'mime_type'=>'image/jpeg']), 'sent']);
+                $pdo->prepare('INSERT INTO messages (id,conversation_id,customer_id,meta_message_id,direction,type,body,payload,status) VALUES (?,?,?,?,?,?,?,?,?)')->execute([$mid,$convId,$waUserId,"ai_main_{$mid}",'outbound','image',$imgUrl,json_encode(['caption'=>$caption,'mime_type'=>'image/jpeg']),'sent']);
             }
-            usleep(600000);
+            usleep(300000);
         }
 
-        // ── SEND DETAIL CARD ──────────────────────────────────────────────────
-        $detailMsg  = "━━━━━━━━━━━━━━━━━━━━━━\n";
-        $detailMsg .= "🛍️ *{$p['name']}*\n";
-        $detailMsg .= "━━━━━━━━━━━━━━━━━━━━━━\n";
-        $detailMsg .= "🏷 *SKU:* `{$p['sku']}`\n";
-        $detailMsg .= "💰 *Price:* ₹" . number_format($p['price'], 0) . "\n";
-        if (!empty($p['color'])) {
-            $colorList = array_filter(array_map('trim', preg_split('/[,\/|]+/', $p['color'])));
-            $colorCount = count($colorList);
-            $detailMsg .= "🎨 *Colors:* {$colorCount} " . ($colorCount > 1 ? 'colours available' : 'colour') . "\n";
-            foreach ($colorList as $c) $detailMsg .= "   • {$c}\n";
+        // 2. ALL GALLERY PHOTOS (no caption)
+        if (!empty($p['gallery_images'])) {
+            $gallery = is_array($p['gallery_images']) ? $p['gallery_images'] : json_decode($p['gallery_images'], true);
+            if (is_array($gallery)) {
+                foreach ($gallery as $img) {
+                    if (empty($img)) continue;
+                    $imgUrl = strpos($img,'http')===0 ? $img : $baseUrl.'/'.ltrim($img,'/');
+                    sendWhatsAppImage($to, $imgUrl, '', $token, $phoneId);
+                    if ($pdo && $convId && $waUserId) {
+                        $mid = bin2hex(random_bytes(16));
+                        $pdo->prepare('INSERT INTO messages (id,conversation_id,customer_id,meta_message_id,direction,type,body,payload,status) VALUES (?,?,?,?,?,?,?,?,?)')->execute([$mid,$convId,$waUserId,"ai_gal_{$mid}",'outbound','image',$imgUrl,json_encode(['mime_type'=>'image/jpeg']),'sent']);
+                    }
+                    usleep(250000);
+                }
+            }
         }
-        if (!empty($p['stock'])) $detailMsg .= "📦 *Stock:* {$p['stock']} pcs\n";
-        if (!empty($p['description'])) {
-            $detailMsg .= "\n📝 " . mb_substr(strip_tags($p['description']), 0, 500) . "\n";
-        }
-        $detailMsg .= "\n━━━━━━━━━━━━━━━━━━━━━━\n";
-        $detailMsg .= "💬 *Reply:*\n";
-        $detailMsg .= "• *\"More Photos\"* → All gallery photos + video\n";
-        $detailMsg .= "• *\"COD Bill\"* or *\"Prepaid Bill\"* → Final price\n";
-        $detailMsg .= "• *SKU + Colour* → e.g. `{$p['sku']} Red` to order 🛒";
 
-        sendWhatsAppText($to, $detailMsg, $token, $phoneId);
+        // 3. VIDEO (no caption)
+        if (!empty($p['video'])) {
+            $vidUrl = strpos($p['video'],'http')===0 ? $p['video'] : $baseUrl.'/'.ltrim($p['video'],'/');
+            sendWhatsAppVideo($to, $vidUrl, '', $token, $phoneId);
+            if ($pdo && $convId && $waUserId) {
+                $mid = bin2hex(random_bytes(16));
+                $pdo->prepare('INSERT INTO messages (id,conversation_id,customer_id,meta_message_id,direction,type,body,payload,status) VALUES (?,?,?,?,?,?,?,?,?)')->execute([$mid,$convId,$waUserId,"ai_vid_{$mid}",'outbound','video',$vidUrl,json_encode(['mime_type'=>'video/mp4']),'sent']);
+            }
+            usleep(400000);
+        }
+
+        // 4. DETAIL CARD
+        $colorList  = !empty($p['color']) ? array_filter(array_map('trim', preg_split('/[,\/|]+/', $p['color']))) : [];
+        $colorCount = count($colorList);
+        $dm  = "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+";
+        $dm .= "  *{$p['name']}*
+";
+        $dm .= "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+";
+        $dm .= "*SKU:*   `{$p['sku']}`
+";
+        $dm .= "*Price:* Rs." . number_format($p['price'], 0) . "
+";
+        if ($colorCount > 0) {
+            $dm .= "*Colors:* {$colorCount} " . ($colorCount>1?'shades':'colour') . "
+";
+            foreach (array_slice($colorList,0,6) as $c) $dm .= "  • {$c}
+";
+            if ($colorCount>6) $dm .= "  + ".($colorCount-6)." more
+";
+        }
+        if (!empty($p['stock'])) $dm .= "*Stock:* {$p['stock']} pcs
+";
+        if (!empty($p['description'])) $dm .= "
+" . mb_substr(strip_tags($p['description']),0,300) . "
+";
+        $dm .= "
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+";
+        $dm .= "*Order:* Reply *{$p['sku']} + Color*
+";
+        $dm .= "E.g. *{$p['sku']} Red*  |  *COD Bill* or *Prepaid Bill*";
+
+        sendWhatsAppText($to, $dm, $token, $phoneId);
         if ($pdo && $convId && $waUserId) {
             $mid = bin2hex(random_bytes(16));
-            $pdo->prepare('INSERT INTO messages (id, conversation_id, customer_id, meta_message_id, direction, type, body, status) VALUES (?,?,?,?,?,?,?,?)')
-               ->execute([$mid, $convId, $waUserId, "ai_detail_{$mid}", 'outbound', 'text', $detailMsg, 'sent']);
-            // Store last shown SKU so future "More Photos"/"Video" requests find it instantly
-            try {
-                $pdo->prepare('ALTER TABLE customers ADD COLUMN last_product_sku VARCHAR(100) DEFAULT NULL')->execute();
-            } catch(Exception $e) {}
+            $pdo->prepare('INSERT INTO messages (id,conversation_id,customer_id,meta_message_id,direction,type,body,status) VALUES (?,?,?,?,?,?,?,?)')->execute([$mid,$convId,$waUserId,"ai_detail_{$mid}",'outbound','text',$dm,'sent']);
+            try { $pdo->prepare('ALTER TABLE customers ADD COLUMN last_product_sku VARCHAR(100) DEFAULT NULL')->execute(); } catch(Exception $e) {}
             $pdo->prepare('UPDATE customers SET last_product_sku=? WHERE wa_user_id=?')->execute([$p['sku'], $waUserId]);
         }
-        usleep(400000);
+        usleep(300000);
     }
 }
 
@@ -679,72 +735,120 @@ try {
             $keywords = '';
             $visionMethod = 'gemini'; // track which method was used
 
-            // ── STEP 1A: Google Cloud Vision Label Detection (FAST — preferred) ────────────
+                // STEP 1A: Google Cloud Vision — Labels + Web Entities + Colors + OCR
             if (!empty($visionKey)) {
-                $visionUrl = "https://vision.googleapis.com/v1/images:annotate?key={$visionKey}";
                 $visionBody = [
                     'requests' => [[
                         'image'    => ['content' => $imageData],
                         'features' => [
-                            ['type' => 'LABEL_DETECTION',       'maxResults' => 10],
-                            ['type' => 'OBJECT_LOCALIZATION',   'maxResults' =>  5],
-                            ['type' => 'IMAGE_PROPERTIES',      'maxResults' =>  3],
+                            ['type' => 'LABEL_DETECTION',     'maxResults' => 15],
+                            ['type' => 'OBJECT_LOCALIZATION', 'maxResults' =>  5],
+                            ['type' => 'IMAGE_PROPERTIES',    'maxResults' =>  5],
+                            ['type' => 'WEB_DETECTION',       'maxResults' => 10],
+                            ['type' => 'TEXT_DETECTION',      'maxResults' =>  5],
                         ]
                     ]]
                 ];
-                $ch = curl_init($visionUrl);
+                $ch = curl_init("https://vision.googleapis.com/v1/images:annotate?key={$visionKey}");
                 curl_setopt($ch, CURLOPT_POST, true);
                 curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($visionBody));
                 curl_setopt($ch, CURLOPT_HTTPHEADER, ['Content-Type: application/json']);
                 curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
                 curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
-                curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 4);
-                curl_setopt($ch, CURLOPT_TIMEOUT, 8);
+                curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 5);
+                curl_setopt($ch, CURLOPT_TIMEOUT, 10);
                 $visionRes  = curl_exec($ch);
                 curl_close($ch);
 
-                $visionJson = @json_decode($visionRes, true);
-                $resp = $visionJson['responses'][0] ?? [];
-
-                // Collect label descriptions
+                $resp = @json_decode($visionRes, true)['responses'][0] ?? [];
                 $labels = [];
-                foreach (($resp['labelAnnotations'] ?? []) as $lbl) {
-                    if (($lbl['score'] ?? 0) >= 0.6) $labels[] = $lbl['description'];
+                foreach (($resp['labelAnnotations'] ?? []) as $l) {
+                    if (($l['score']??0) >= 0.55) $labels[] = strtolower($l['description']);
                 }
-                foreach (($resp['localizedObjectAnnotations'] ?? []) as $obj) {
-                    if (($obj['score'] ?? 0) >= 0.5) $labels[] = $obj['name'];
+                foreach (($resp['localizedObjectAnnotations'] ?? []) as $o) {
+                    if (($o['score']??0) >= 0.5)  $labels[] = strtolower($o['name']);
                 }
-
+                // Web entities — most specific product names
+                foreach (($resp['webDetection']['webEntities'] ?? []) as $we) {
+                    if (($we['score']??0) >= 0.4 && !empty($we['description']))
+                        $labels[] = strtolower($we['description']);
+                }
+                // Dominant colors
+                foreach (($resp['imagePropertiesAnnotation']['dominantColors']['colors'] ?? []) as $c) {
+                    if (($c['score']??0) >= 0.1) {
+                        $cn = rgbToColorName(intval($c['color']['red']??0), intval($c['color']['green']??0), intval($c['color']['blue']??0));
+                        if ($cn !== 'unknown') $labels[] = $cn;
+                    }
+                }
+                // OCR text (catch brand name / SKU printed on image)
+                $ocrRaw = $resp['textAnnotations'][0]['description'] ?? '';
+                if (!empty($ocrRaw)) {
+                    foreach (preg_split('/\s+/', strtolower(trim($ocrRaw))) as $w)
+                        if (strlen($w) >= 3) $labels[] = $w;
+                }
                 if (!empty($labels)) {
                     $keywords = implode(' ', array_unique($labels));
                     $visionMethod = 'google_vision';
                 }
             }
 
-            // ── STEP 1B: Gemini fallback if Vision API not configured or returned nothing ──
-            if (empty($keywords)) {
-                $visionParts = [
+            // STEP 1B: Gemini deep visual analysis (ALWAYS runs alongside Vision)
+            try {
+                $gemParts = [
                     ['inline_data' => ['mime_type' => 'image/jpeg', 'data' => $imageData]],
-                    ['text' => 'This is a product photo from a customer. Extract 8-12 product search keywords from it. Focus on: clothing type (saree/kurti/lehenga/dress), fabric (silk/cotton/georgette/chiffon), color, embroidery/work style, occasion (wedding/casual/party). Reply ONLY with space-separated keywords, nothing else.']
+                    ['text' => 'Analyze this product photo. Extract comma-separated search keywords covering:
+1. Product type (saree/kurti/lehenga/suit/dupatta/dress)
+2. ALL colors (be exact: multicolor, pink-green, red with golden border)
+3. Pattern/print (bandhani/banarasi/printed/embroidered/plain/floral/geometric/checks)
+4. Border (golden border/zari border/contrast border/no border)
+5. Fabric if visible (silk/cotton/georgette/chiffon/net/crepe)
+6. Any text or brand or SKU visible on the image
+Reply ONLY with comma-separated keywords. No sentences.']
                 ];
-                $keywords = callGemini($apiKey, $visionParts);
-                $visionMethod = 'gemini';
-            }
+                $gemKw = callGemini($apiKey, $gemParts);
+                $gemKw = preg_replace('/[^\w\s,\x{0900}-\x{097F}]/u', ' ', $gemKw);
+                $keywords = trim($keywords . ' ' . str_replace(',', ' ', $gemKw));
+                $visionMethod = ($visionMethod === 'google_vision') ? 'vision+gemini' : 'gemini';
+            } catch(Exception $e) {}
 
-            // Sanitize keywords
-            $keywords = preg_replace('/[^\w\s\x{0900}-\x{097F}]/u', ' ', $keywords);
-            $keywords = trim(preg_replace('/\s+/', ' ', $keywords));
+            // Sanitize
+            $keywords = trim(preg_replace('/\s+/', ' ', preg_replace('/[^\w\s\x{0900}-\x{097F}]/u', ' ', $keywords)));
 
-            // UPDATE incoming message payload with keywords for conversation history
+            // Save to message payload
             $pStmt = $pdo->prepare('SELECT payload FROM messages WHERE id=?');
             $pStmt->execute([$msgId]);
             $pArr = json_decode($pStmt->fetchColumn(), true) ?: [];
-            $pArr['vision_desc'] = mb_substr($keywords, 0, 200);
+            $pArr['vision_desc'] = mb_substr($keywords, 0, 300);
             $pdo->prepare('UPDATE messages SET payload=? WHERE id=?')->execute([json_encode($pArr), $msgId]);
             $text = "[Image Search: " . mb_substr($keywords, 0, 200) . "]";
 
-            // ── STEP 2: Search catalogue with extracted keywords ────────────────────────
+            // STEP 2: Scored catalogue search
             $products = searchCatalogue($pdo, $keywords);
+
+            // STEP 2B: Gemini AI re-ranks — picks EXACT best visual match
+            if (!empty($products) && count($products) > 1) {
+                try {
+                    $pList = '';
+                    foreach ($products as $i => $p) {
+                        $pList .= ($i+1).". SKU:{$p['sku']} | {$p['name']} | Colors:{$p['color']} | ".mb_substr(strip_tags($p['description']??''),0,100)."\n";
+                    }
+                    $rankParts = [
+                        ['inline_data' => ['mime_type' => 'image/jpeg', 'data' => $imageData]],
+                        ['text' => "Look at the customer's image.\n\nCatalogue products:\n{$pList}\nWhich number (1,2,3...) BEST matches the image? Compare colors and pattern.\nReply with ONLY the number."]
+                    ];
+                    $rankReply = trim(callGemini($apiKey, $rankParts));
+                    $bestIdx = (int)$rankReply - 1;
+                    if ($bestIdx >= 0 && isset($products[$bestIdx])) {
+                        $best = array_splice($products, $bestIdx, 1);
+                        array_unshift($products, $best[0]);
+                    }
+                    $products = [$products[0]]; // Send only the best match
+                } catch(Exception $e) {
+                    $products = array_slice($products, 0, 1);
+                }
+            }
+
+
 
             // ── STEP 3: Send products or clear NOT FOUND response ──────────────────────
             if (!empty($products)) {
