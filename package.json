@@ -1,0 +1,9 @@
+{
+  "name": "whatsapp-crm-ultra",
+  "version": "1.0.0",
+  "description": "WhatsApp CRM SaaS Backend deployed via Laravel 11",
+  "scripts": {
+    "start": "php artisan serve",
+    "dev": "php artisan serve"
+  }
+}
