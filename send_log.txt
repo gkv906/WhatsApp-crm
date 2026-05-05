@@ -1,0 +1,392 @@
+[2026-04-27 23:04:39] POST messages HTTP 401
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"text","text":{"body":"Hi"}}
+Response: {"error":{"message":"Authentication Error","code":190,"type":"OAuthException","fbtrace_id":"Avy2YkMXUzZHYtMVRZfZmeh"}}
+
+[2026-04-27 23:04:47] POST messages HTTP 401
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"template","template":{"name":"hello_world","language":{"code":"en_US"}}}
+Response: {"error":{"message":"Authentication Error","code":190,"type":"OAuthException","fbtrace_id":"AAmcpZB8k74ZZioLeMSRNgQ"}}
+
+[2026-04-27 23:05:03] POST messages HTTP 401
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"text","text":{"body":"Hi"}}
+Response: {"error":{"message":"Authentication Error","code":190,"type":"OAuthException","fbtrace_id":"Ap6tTnLw-nD1jD1Kqs50acc"}}
+
+[2026-04-27 23:05:21] POST messages HTTP 401
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"text","text":{"body":"Hi"}}
+Response: {"error":{"message":"Authentication Error","code":190,"type":"OAuthException","fbtrace_id":"AuPNJqTn2dBT6bFUVhvBaMf"}}
+
+[2026-04-27 23:05:39] POST messages HTTP 401
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"text","text":{"body":"hi"}}
+Response: {"error":{"message":"Authentication Error","code":190,"type":"OAuthException","fbtrace_id":"AZSUhwb6GHQe9-Z0z5tFwb5"}}
+
+[2026-04-27 23:11:11] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"text","text":{"body":"hi"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSM0QxRDJERTkxRERCNjZFOThGAA=="}]}
+
+[2026-04-27 23:11:23] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"image","image":{"link":"https:\/\/about.dtbrand.in\/api\/uploads\/95c1d39c0e2a192b.png"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSMDg2RTg3RjkxNTk2OEU5MTg1AA=="}]}
+
+[2026-04-27 23:11:50] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"text","text":{"body":"Hi"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSMjM1NkE0MEFFMkM2OTAxMUIzAA=="}]}
+
+[2026-04-27 23:29:25] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"text","text":{"body":"Hi"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSOEI2MTUzN0YzRkI5NkVGNzAzAA=="}]}
+
+[2026-04-27 23:31:00] POST messages HTTP 400
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"template","template":{"name":"hello_world","language":{"code":"en_US"}}}
+Response: {"error":{"message":"(#131058) Hello World templates can only be sent from the Public Test Numbers","code":131058,"type":"OAuthException","fbtrace_id":"A-y1zAgDmpl7FIb4hxeDaMG"}}
+
+[2026-04-27 23:31:17] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"text","text":{"body":"\ud83d\udccd"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSNjMzRjE0OTk3RDJCNTBERkU1AA=="}]}
+
+[2026-04-27 23:31:34] POST messages HTTP 400
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"template","template":{"name":"hello_world","language":{"code":"en_US"}}}
+Response: {"error":{"message":"(#131058) Hello World templates can only be sent from the Public Test Numbers","code":131058,"type":"OAuthException","fbtrace_id":"AinmadSqFC2_kjKGk_JOvH1"}}
+
+[2026-04-27 23:32:01] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"video","video":{"link":"https:\/\/about.dtbrand.in\/api\/uploads\/2ca6647ea9395105.mp4"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSMDIzMTNBRTk1QkRFNzRCRTc3AA=="}]}
+
+[2026-04-27 23:32:27] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"text","text":{"body":"Hi"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSOTlFOTBCM0YxRTg2MzBDNkUzAA=="}]}
+
+[2026-04-27 23:32:55] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"image","image":{"link":"https:\/\/about.dtbrand.in\/api\/uploads\/2c14723ecea01962.jpeg"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSRTQ4RUFERTJCMEI2NEZFREUxAA=="}]}
+
+[2026-04-27 23:35:04] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"video","video":{"link":"https:\/\/about.dtbrand.in\/api\/uploads\/6f622cec53dae804.mp4"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSMzQ1QTEyNUYyRTM5RTE4REMwAA=="}]}
+
+[2026-04-27 23:38:59] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"text","text":{"body":"Hi"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSMzhCMDUxNkJBMzgwMTVBRjlFAA=="}]}
+
+[2026-04-27 23:39:35] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"text","text":{"body":"Hi"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSNjE4MzlFOTZFMjk4NDFCNjUxAA=="}]}
+
+[2026-04-27 23:40:09] POST messages HTTP 400
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"template","template":{"name":"hello_world","language":{"code":"en_US"}}}
+Response: {"error":{"message":"(#131058) Hello World templates can only be sent from the Public Test Numbers","code":131058,"type":"OAuthException","fbtrace_id":"ATS-qtgSIAVx2KflOqm1QRO"}}
+
+[2026-04-27 23:42:05] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"image","image":{"link":"https:\/\/about.dtbrand.in\/api\/uploads\/cb255277d9998240.jpg"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSODZGQTY4QTgwRkFERjhFODcyAA=="}]}
+
+[2026-04-27 23:42:18] POST messages HTTP 400
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"template","template":{"name":"hello_world","language":{"code":"en_US"}}}
+Response: {"error":{"message":"(#131058) Hello World templates can only be sent from the Public Test Numbers","code":131058,"type":"OAuthException","fbtrace_id":"AW-WZTfY_18xDQfuiI3e3V-"}}
+
+[2026-04-27 23:42:24] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"text","text":{"body":"\ud83d\udecd\ufe0f"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSNTVENUY5QTkwQzJCOTBBMDgzAA=="}]}
+
+[2026-04-27 23:43:44] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"audio","audio":{"link":"https:\/\/about.dtbrand.in\/api\/uploads\/f01fc2fc6ed82598.ogg"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSRDI1QjAyOTI5MTYzOTZGNDJGAA=="}]}
+
+[2026-04-28 00:01:29] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"text","text":{"body":"\ud83d\ude0a"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSQThCRTc4N0E0QjhERkIwQzY1AA=="}]}
+
+[2026-04-28 00:01:38] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"video","video":{"link":"https:\/\/about.dtbrand.in\/api\/uploads\/79b20cb03dfd234e.mp4"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSNjIyRTQ3REIxQzM0QTc0MkM2AA=="}]}
+
+[2026-04-28 00:02:41] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"image","image":{"link":"https:\/\/about.dtbrand.in\/api\/uploads\/5c13bd97e3d08512.png"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSRjhEQjg5NTc5MTk5NzQwRDAwAA=="}]}
+
+[2026-04-28 00:07:49] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"text","text":{"body":"Hello! Can we have a quick voice call regarding your inquiry?"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSMjJFNzVFOERBQjlCMTg1RTM1AA=="}]}
+
+[2026-04-28 00:09:16] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"text","text":{"body":"Fff"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSMjIxQ0Y5OEU2OTY0MzA4RkRDAA=="}]}
+
+[2026-04-28 00:09:43] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"video","video":{"link":"https:\/\/about.dtbrand.in\/api\/uploads\/fe3af818ae8f56e9.mp4"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSNjFFQTdBM0ZCRjgwN0M0RTMyAA=="}]}
+
+[2026-04-28 00:13:42] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"document","document":{"link":"https:\/\/about.dtbrand.in\/api\/uploads\/2004d71ec176f8f5.pdf"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSNzVFMDQ4RjRDNTgwMUI3QjZBAA=="}]}
+
+[2026-04-28 00:13:52] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"image","image":{"link":"https:\/\/about.dtbrand.in\/api\/uploads\/1aedc3816869ea8c.jpg"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSN0JFREU0NURFOTI4QzkxMDIyAA=="}]}
+
+[2026-04-28 00:15:24] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"video","video":{"link":"https:\/\/about.dtbrand.in\/api\/uploads\/132be8deb54cb893.mp4"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSQzM2MEM1MEE3QUM3OTVFM0U3AA=="}]}
+
+[2026-04-28 00:16:50] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"document","document":{"link":"https:\/\/about.dtbrand.in\/api\/uploads\/23158188c7a7b063.pdf"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSMzJDRTYyMkIwODFEMTQ4MjkwAA=="}]}
+
+[2026-04-28 00:16:56] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"image","image":{"link":"https:\/\/about.dtbrand.in\/api\/uploads\/25c866fa080ba0bd.jpg"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSNzE4MDAxOEQ1RjMyRkREOEE0AA=="}]}
+
+[2026-04-28 00:17:25] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"image","image":{"link":"https:\/\/about.dtbrand.in\/api\/uploads\/1dfbdf654b95edd2.jpg"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSMkY5MzlCNDZFNDNEQzQ3MzNBAA=="}]}
+
+[2026-04-28 00:17:51] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"document","document":{"link":"https:\/\/about.dtbrand.in\/api\/uploads\/3d6596762a61abb0.pdf"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSN0Q4NUE0Nzc0RkI0M0FCN0Q1AA=="}]}
+
+[2026-04-28 00:23:16] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"image","image":{"link":"https:\/\/about.dtbrand.in\/api\/uploads\/82bb23a796e3e355.jpg"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSQkY5QkFFMURGQjM1N0RCOTZFAA=="}]}
+
+[2026-04-28 00:24:43] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"video","video":{"link":"https:\/\/about.dtbrand.in\/api\/uploads\/3ef5d113b789ffc0.mp4"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSNTI5QjY1ODk1NzBFQjAyRjYxAA=="}]}
+
+[2026-04-28 00:26:58] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"image","image":{"link":"https:\/\/about.dtbrand.in\/api\/uploads\/41fd2f7a77393044.jpeg"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSMUZEQTA5MzM2RTY0MkFERjVDAA=="}]}
+
+[2026-04-28 00:39:06] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"text","text":{"body":"Hi"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSN0RDMTU0NjU1MUQzOUMyN0ZFAA=="}]}
+
+[2026-04-28 00:40:14] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"text","text":{"body":"Ok"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSRkQwQ0VFQjlGQTc3QkVEMEQ4AA=="}]}
+
+[2026-04-28 00:42:34] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"text","text":{"body":"Hi"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSQUMwN0FFRjE4ODFFQjdGMTRBAA=="}]}
+
+[2026-04-28 00:42:56] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"text","text":{"body":"Hi"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSOTY4NUYxRjI1OUZDRDVCREUxAA=="}]}
+
+[2026-04-28 00:43:16] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"text","text":{"body":"Ho"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSRURGRkNEOUUyMUM1RkJEMEYzAA=="}]}
+
+[2026-04-28 00:43:30] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"image","image":{"link":"https:\/\/about.dtbrand.in\/api\/uploads\/bd36d705105aa408.png"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSNzk5QzExMUMyQTY1NjQ3N0ZFAA=="}]}
+
+[2026-04-28 00:57:19] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"text","text":{"body":"Hi"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSNkE2RTZEQ0VCMzZGM0REQkZDAA=="}]}
+
+[2026-04-28 01:14:05] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"text","text":{"body":"Hi"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSOENFQzEwN0U2QThFQkNCNzJBAA=="}]}
+
+[2026-04-28 01:15:44] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"image","image":{"link":"https:\/\/about.dtbrand.in\/api\/uploads\/89476b6373e2dd19.jpg"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSMDkxRDJFREY4MzY1RTMyN0YyAA=="}]}
+
+[2026-04-28 01:15:55] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"image","image":{"link":"https:\/\/about.dtbrand.in\/api\/uploads\/ce2af6b829209859.jpg"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSMTAxNjJBQ0YyODc2RTMzOUY1AA=="}]}
+
+[2026-04-28 12:31:59] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918800233218","type":"text","text":{"body":"Yes available"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918800233218","wa_id":"918800233218"}],"messages":[{"id":"wamid.HBgMOTE4ODAwMjMzMjE4FQIAERgSOUNCREQzMDYyQzEwODBFQUU4AA=="}]}
+
+[2026-04-28 12:53:07] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"audio","audio":{"link":"https:\/\/about.dtbrand.in\/api\/uploads\/2e7e810d6e71f452.ogg"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSOEZCMjRGNjIwRDA5M0MxRTY0AA=="}]}
+
+[2026-04-28 12:53:54] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"audio","audio":{"link":"https:\/\/about.dtbrand.in\/api\/uploads\/7826805a742fae4a.ogg"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSMTE0ODVCNkFFQjE0Q0VFOTEzAA=="}]}
+
+[2026-04-28 12:54:04] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"image","image":{"link":"https:\/\/about.dtbrand.in\/api\/uploads\/143bb8a7927dcb0d.jpg"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSOTY5N0FDRkIzMDk0MEM4Mzg4AA=="}]}
+
+[2026-04-28 12:54:26] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"video","video":{"link":"https:\/\/about.dtbrand.in\/api\/uploads\/08bfd294199b8929.mp4"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSQzIxMTUxNjQ2RUY1MjJGMjUxAA=="}]}
+
+[2026-04-28 12:55:15] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"text","text":{"body":"\u274c"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSRjNCMkQyQzEwMzY4NjFDRTA3AA=="}]}
+
+[2026-04-28 20:27:31] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"text","text":{"body":"hi"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSRjcwMzRGMUY3OEE0Q0UyRDk1AA=="}]}
+
+[2026-04-28 20:36:05] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"text","text":{"body":"Hi"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSMUZCNUUyOEIzQkQ1OEZCQzBDAA=="}]}
+
+[2026-04-28 20:37:09] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"text","text":{"body":"Hello"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSNTU4RTdFNzZEQ0I5NTBCMDMwAA=="}]}
+
+[2026-04-28 20:37:19] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"image","image":{"link":"https:\/\/about.dtbrand.in\/api\/uploads\/3e65625b42b04059.jpg"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSNTY1QUNGN0Q5RTI3MDA3MTBDAA=="}]}
+
+[2026-04-28 20:40:55] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"text","text":{"body":"hi"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSMUM5RDkwRkE5QzZENDc0NTgwAA=="}]}
+
+[2026-04-28 20:41:35] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"image","image":{"link":"https:\/\/about.dtbrand.in\/api\/uploads\/d57dbabc10fb640b.jpeg"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSOTk2QzhDMTkwQTRGQTM4NTA4AA=="}]}
+
+[2026-04-28 20:41:38] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"text","text":{"body":"\ud83d\ude00"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSRjE3MzFGNDI1MTgxQUZEMkRFAA=="}]}
+
+[2026-04-28 20:47:14] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"text","text":{"body":"hi"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSRjEyNTIzM0I5Q0FBOTc0RjAyAA=="}]}
+
+[2026-04-28 20:49:47] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"text","text":{"body":"Hi"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSRDdBMUQxNkMyQjdCNjE1QzY3AA=="}]}
+
+[2026-04-28 20:50:16] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"video","video":{"link":"https:\/\/about.dtbrand.in\/api\/uploads\/34eb67d56b524ef5.mp4"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSMDBDNDAyMjEyNTYzMzc3MkNBAA=="}]}
+
+[2026-04-28 20:50:46] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"image","image":{"link":"https:\/\/about.dtbrand.in\/api\/uploads\/d3c5237b9313cb8d.jpg"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSNTIxQzg3NjVFMDkyMDY1M0QwAA=="}]}
+
+[2026-04-28 20:51:17] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"video","video":{"link":"https:\/\/about.dtbrand.in\/api\/uploads\/b11f94436942eff9.mp4"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSM0YwMjk4RTlBM0UyNDlDNTI3AA=="}]}
+
+[2026-04-28 20:56:45] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"text","text":{"body":"https:\/\/about.dtbrand.in\/api\/uploads\/rec_3503164099839866.jpg"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSMEY1OEE4N0VGODlEOEQ4OEFFAA=="}]}
+
+[2026-04-28 20:56:53] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"text","text":{"body":"*Replying to: https:\/\/about.dtbrand.in\/api\/u...*\n\nHi"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSOTU3NkUwODExMDlEQTFCRDBGAA=="}]}
+
+[2026-04-28 21:01:05] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"text","text":{"body":"https:\/\/about.dtbrand.in\/api\/uploads\/rec_3503164099839866.jpg"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSNjhGODUwQTg2NEQzNDc5MzNBAA=="}]}
+
+[2026-04-28 21:01:28] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"text","text":{"body":"*Replying to: https:\/\/about.dtbrand.in\/api\/u...*\n\nHi"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSM0Q2NjhGQTAwOThERkVBRjBDAA=="}]}
+
+[2026-04-28 21:01:41] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"text","text":{"body":"*Replying to: https:\/\/about.dtbrand.in\/api\/u...*\n\nHi"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSRUJCMURERDg0MDZEMTVCRjAyAA=="}]}
+
+[2026-04-28 21:04:58] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"text","text":{"body":"hi"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSMEJDNjlBODNGMEI0MEJFNzdFAA=="}]}
+
+[2026-04-28 21:05:13] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"text","text":{"body":"Hell"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSRTcwNDI2MUJFNDcyNEI5NEI5AA=="}]}
+
+[2026-04-28 21:06:21] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"text","text":{"body":"https:\/\/about.dtbrand.in\/api\/uploads\/rec_3503164099839866.jpg"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSMEFGQ0FBMzhBQTFGMjg0QTJBAA=="}]}
+
+[2026-04-28 21:08:39] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"text","text":{"body":"<<REPLY:{\"type\":\"image\",\"body\":\"https:\/\/about.dtbrand.in\/api\/uploads\/rec_3503164099839866.jpg\"}>>\nhi"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSRDYwMEUxMzZGRTc3MDIwNEJGAA=="}]}
+
+[2026-04-28 21:14:25] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"text","text":{"body":"<<REPLY:{\"type\":\"image\",\"body\":\"https:\/\/about.dtbrand.in\/api\/uploads\/rec_3503164099839866.jpg\"}>>\nhi"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSNzg4MjExNEE2REVFRkNGQzU0AA=="}]}
+
+[2026-04-28 21:16:04] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"text","text":{"body":"hi"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSNTE2QzY2NTNDNzZDRDRGMjBEAA=="}]}
+
+[2026-04-28 21:16:20] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"text","text":{"body":"<<REPLY:{\"type\":\"image\",\"body\":\"https:\/\/about.dtbrand.in\/api\/uploads\/rec_3503164099839866.jpg\"}>>\nhi"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSM0VGODA4MUQ0QTQ2MEVCNTlBAA=="}]}
+
+[2026-04-28 21:16:33] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"text","text":{"body":"https:\/\/about.dtbrand.in\/api\/uploads\/rec_3503164099839866.jpg"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSRkZCRUFGRTQ0NTg2Qjc4ODVBAA=="}]}
+
+[2026-04-28 21:19:26] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"text","text":{"body":"Hi"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSRTA3MTkyQzI0MkNFRDU5NDAzAA=="}]}
+
+[2026-04-28 21:19:34] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"text","text":{"body":"Hi"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSMzE0M0QwMzJCMzk5MDM1NUUwAA=="}]}
+
+[2026-04-28 21:24:38] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"text","text":{"body":"Hi"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSQzU0QjJBMjc4MTRERjM5NEJCAA=="}]}
+
+[2026-04-28 21:25:58] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"text","text":{"body":"https:\/\/about.dtbrand.in\/api\/uploads\/rec_4597232213841489.jpg"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSNTlDOTE4OTNCREZCOEJENDI1AA=="}]}
+
+[2026-04-28 21:26:05] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"text","text":{"body":"*Replying to: https:\/\/about.dtbrand.in\/api\/u...*\n\nHi"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSODJDRkFERDM4NTg3ODFFMDJBAA=="}]}
+
+[2026-04-28 21:26:33] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"text","text":{"body":"<<REPLY:{\"type\":\"image\",\"body\":\"https:\/\/about.dtbrand.in\/api\/uploads\/rec_1973763119930782.jpg\"}>>\nHi"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSNUQxMURFMUEyODUyRjhCMTk0AA=="}]}
+
+[2026-04-28 21:30:09] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"text","text":{"body":"https:\/\/about.dtbrand.in\/api\/uploads\/rec_1497986655369704.jpg"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSRDUwNEY0NUNCRDcyOEMyMTBBAA=="}]}
+
+[2026-04-28 21:40:59] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"text","text":{"body":"https:\/\/about.dtbrand.in\/api\/uploads\/rec_1497986655369704.jpg"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSQkFDMUE5MjJGNEVEODM5Njg5AA=="}]}
+
+[2026-04-28 21:43:18] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"image","image":{"link":"https:\/\/about.dtbrand.in\/api\/uploads\/5c1091079618d02d.jpg"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSNTRGNDMzMUFDQjJDOEQyRDZDAA=="}]}
+
+[2026-04-28 21:43:34] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918780336211","type":"image","image":{"link":"https:\/\/about.dtbrand.in\/api\/uploads\/rec_1497986655369704.jpg"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918780336211","wa_id":"918780336211"}],"messages":[{"id":"wamid.HBgMOTE4NzgwMzM2MjExFQIAERgSRTgwQTU3NzA5NEFDQjBFNTMwAA=="}]}
+
+[2026-04-28 23:40:46] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"917046363528","type":"text","text":{"body":"Hello"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"917046363528","wa_id":"917046363528"}],"messages":[{"id":"wamid.HBgMOTE3MDQ2MzYzNTI4FQIAERgSRUZFNjM5MUU1RjJCMTE3Mjg5AA=="}]}
+
+[2026-04-28 23:57:40] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"917046363528","type":"text","text":{"body":"hrello"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"917046363528","wa_id":"917046363528"}],"messages":[{"id":"wamid.HBgMOTE3MDQ2MzYzNTI4FQIAERgSODA5NEE5M0I4RkNGREIyNzQxAA=="}]}
+
+[2026-04-29 00:21:21] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"918799046736","type":"text","text":{"body":"Hi"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"918799046736","wa_id":"918799046736"}],"messages":[{"id":"wamid.HBgMOTE4Nzk5MDQ2NzM2FQIAERgSN0QzNjgxQUNDREE2RDVBQjU1AA=="}]}
+
+[2026-04-29 02:34:26] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"917046363528","type":"image","image":{"link":"https:\/\/about.dtbrand.in\/api\/uploads\/144502098c19575e.jpg"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"917046363528","wa_id":"917046363528"}],"messages":[{"id":"wamid.HBgMOTE3MDQ2MzYzNTI4FQIAERgSNDYzNzlFOUZDMkI5N0Y3NTAxAA=="}]}
+
+[2026-04-29 03:43:40] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"919574519161","type":"image","image":{"link":"https:\/\/about.dtbrand.in\/api\/uploads\/rec_799917586531383.jpg"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"919574519161","wa_id":"919574519161"}],"messages":[{"id":"wamid.HBgMOTE5NTc0NTE5MTYxFQIAERgSOTZEM0U4N0UxMTdCNEFGMkFBAA=="}]}
+
+[2026-04-29 03:43:59] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"919574519161","type":"text","text":{"body":"<<REPLY:{\"type\":\"image\",\"body\":\"https:\/\/about.dtbrand.in\/api\/uploads\/rec_799917586531383.jpg\"}>>\n.."}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"919574519161","wa_id":"919574519161"}],"messages":[{"id":"wamid.HBgMOTE5NTc0NTE5MTYxFQIAERgSMzE3QkFBMTAyQzlGOUNENkE1AA=="}]}
+
+[2026-04-29 21:15:30] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"917046363528","type":"image","image":{"link":"https:\/\/about.dtbrand.in\/api\/uploads\/866dced0fbed146f.jpg"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"917046363528","wa_id":"917046363528"}],"messages":[{"id":"wamid.HBgMOTE3MDQ2MzYzNTI4FQIAERgSNDVDRjkwQzNCOTUxQTA3MjVCAA=="}]}
+
+[2026-04-30 00:10:58] POST messages HTTP 200
+Payload: {"messaging_product":"whatsapp","to":"917046363528","type":"text","text":{"body":"ok"}}
+Response: {"messaging_product":"whatsapp","contacts":[{"input":"917046363528","wa_id":"917046363528"}],"messages":[{"id":"wamid.HBgMOTE3MDQ2MzYzNTI4FQIAERgSODUzODlCRTcwRDE1QzNGREYyAA=="}]}
+
