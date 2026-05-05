@@ -11,6 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
+        Schema::dropIfExists('queue_jobs');
         Schema::create('queue_jobs', function (Blueprint $table) {
             $table->id();
             $table->string('job_type', 100);
@@ -24,6 +25,13 @@ return new class extends Migration
             $table->timestamp('completed_at')->nullable();
             $table->timestamps();
         });
+
+        Schema::dropIfExists('processed_messages');
+        Schema::create('processed_messages', function (Blueprint $table) {
+            $table->id();
+            $table->string('meta_message_id')->unique();
+            $table->timestamp('processed_at')->useCurrent();
+        });
     }
 
     /**
@@ -32,5 +40,6 @@ return new class extends Migration
     public function down(): void
     {
         Schema::dropIfExists('queue_jobs');
+        Schema::dropIfExists('processed_messages');
     }
 };
