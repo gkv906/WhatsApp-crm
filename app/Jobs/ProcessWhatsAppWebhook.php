@@ -2,6 +2,7 @@
 
 namespace App\Jobs;
 
+use App\Events\MessageStatusUpdated;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
 use Illuminate\Support\Facades\Log;
@@ -187,6 +188,8 @@ class ProcessWhatsAppWebhook implements ShouldQueue
                 }
 
                 $message->update($updateData);
+                
+                broadcast(new MessageStatusUpdated($message))->toOthers();
             }
         }
     }

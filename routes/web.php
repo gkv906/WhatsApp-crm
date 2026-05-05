@@ -1,27 +1,47 @@
 <?php
 
+use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Facades\File;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\AboutController;
+use App\Events\TypingEvent;
+use App\Events\StopTypingEvent;
+use App\Livewire\Chat;
 
-// Installer Route
-Route::get('/install', function () {
-    if (file_exists(storage_path('installed.lock'))) {
-        return redirect('/login'); 
-    }
-    return view('installer');
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+|
+| Here is where you can register web routes for your application. These
+| routes are loaded by the RouteServiceProvider within a group which
+| contains the "web" middleware group. Now create something great!
+|
+*/
+
+Auth::routes();
+
+Route::get('/', [HomeController::class, 'index'])->name('home');
+
+Route::get('/dashboard', function () {
+    return view('dashboard');
+})->middleware(['auth', 'verified'])->name('dashboard');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-// React Frontend Catch-All Route
-Route::get('/{any?}', function () {
-    // If the system is NOT installed, force redirect to /install
-    if (!file_exists(storage_path('installed.lock'))) {
-        return redirect('/install');
-    }
+Route::get('/about', AboutController::class)->name('about');
+Route::get('/chat', Chat::class)->name('chat')->middleware('auth');
 
-    $path = public_path('index.html');
-    if (File::exists($path)) {
-        return File::get($path);
-    }
-    
-    return response('Frontend build not found. Please run npm run build.', 404);
-})->where('any', '.*');
+Route::post('/typing', function (\Illuminate\Http\Request $request) {
+    broadcast(new TypingEvent($request->username));
+    return response()->json(['status' => 'success']);
+});
+
+Route::post('/stop-typing', function (\Illuminate\Http\Request $request) {
+    broadcast(new StopTypingEvent($request->username));
+    return response()->json(['status' => 'success']);
+});
