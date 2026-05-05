@@ -20,9 +20,9 @@ return new class extends Migration
             $table->integer('attempts')->default(0);
             $table->integer('max_attempts')->default(3);
             $table->text('error_message')->nullable();
-            $table->timestamp('available_at')->useCurrent();
-            $table->timestamp('started_at')->nullable();
-            $table->timestamp('completed_at')->nullable();
+            $table->dateTime('available_at')->useCurrent();
+            $table->dateTime('started_at')->nullable();
+            $table->dateTime('completed_at')->nullable();
             $table->timestamps();
         });
 
@@ -30,7 +30,7 @@ return new class extends Migration
         Schema::create('processed_messages', function (Blueprint $table) {
             $table->id();
             $table->string('meta_message_id')->unique();
-            $table->timestamp('processed_at')->useCurrent();
+            $table->dateTime('processed_at')->useCurrent();
         });
     }
 

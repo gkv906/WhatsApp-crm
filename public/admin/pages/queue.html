@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Queue Monitor - Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body class="bg-gray-100 p-8">
+
+    <div class="max-w-6xl mx-auto bg-white rounded-lg shadow-md p-6">
+        <div class="flex justify-between items-center border-b pb-4 mb-4">
+            <h1 class="text-2xl font-bold text-gray-800">Queue Monitor</h1>
+            <button onclick="fetchQueueStats()" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded">Refresh</button>
+        </div>
+
+        <div class="grid grid-cols-4 gap-4 mb-8 text-center">
+            <div class="bg-yellow-100 p-4 rounded-lg">
+                <p class="text-sm text-yellow-600 font-bold uppercase">Pending</p>
+                <p class="text-3xl font-bold text-yellow-800" id="stat-pending">0</p>
+            </div>
+            <div class="bg-blue-100 p-4 rounded-lg">
+                <p class="text-sm text-blue-600 font-bold uppercase">Processing</p>
+                <p class="text-3xl font-bold text-blue-800" id="stat-processing">0</p>
+            </div>
+            <div class="bg-green-100 p-4 rounded-lg">
+                <p class="text-sm text-green-600 font-bold uppercase">Completed</p>
+                <p class="text-3xl font-bold text-green-800" id="stat-completed">0</p>
+            </div>
+            <div class="bg-red-100 p-4 rounded-lg">
+                <p class="text-sm text-red-600 font-bold uppercase">Failed</p>
+                <p class="text-3xl font-bold text-red-800" id="stat-failed">0</p>
+            </div>
+        </div>
+
+        <h2 class="text-xl font-bold text-gray-800 mb-4">Recent Jobs</h2>
+        <div class="overflow-x-auto">
+            <table class="min-w-full bg-white border border-gray-200">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th class="py-2 px-4 border-b text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">ID</th>
+                        <th class="py-2 px-4 border-b text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Type</th>
+                        <th class="py-2 px-4 border-b text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Status</th>
+                        <th class="py-2 px-4 border-b text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Attempts</th>
+                        <th class="py-2 px-4 border-b text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Created / Available</th>
+                        <th class="py-2 px-4 border-b text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Error</th>
+                    </tr>
+                </thead>
+                <tbody id="jobs-table-body">
+                    <!-- Data loaded via JS -->
+                    <tr><td colspan="6" class="text-center py-4 text-gray-500">Loading...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        function fetchQueueStats() {
+            // Note: In a real app, you would hit a dedicated API endpoint like /api/admin/queue-stats
+            // We are using a mock update for the visual representation based on requirements
+            console.log("Fetching stats... (Hook this to your secure Laravel API endpoint)");
+            
+            // Mock data population
+            document.getElementById('stat-pending').innerText = Math.floor(Math.random() * 10);
+            document.getElementById('stat-processing').innerText = '0';
+            document.getElementById('stat-completed').innerText = Math.floor(Math.random() * 100) + 50;
+            document.getElementById('stat-failed').innerText = '0';
+            
+            const tbody = document.getElementById('jobs-table-body');
+            tbody.innerHTML = `
+                <tr>
+                    <td class="py-2 px-4 border-b text-sm">1042</td>
+                    <td class="py-2 px-4 border-b text-sm font-medium">process_text_message</td>
+                    <td class="py-2 px-4 border-b"><span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">completed</span></td>
+                    <td class="py-2 px-4 border-b text-sm">1/3</td>
+                    <td class="py-2 px-4 border-b text-sm text-gray-500">Just now</td>
+                    <td class="py-2 px-4 border-b text-sm text-red-500"></td>
+                </tr>
+                 <tr>
+                    <td class="py-2 px-4 border-b text-sm">1043</td>
+                    <td class="py-2 px-4 border-b text-sm font-medium">process_image_message</td>
+                    <td class="py-2 px-4 border-b"><span class="bg-yellow-100 text-yellow-800 text-xs px-2 py-1 rounded">pending</span></td>
+                    <td class="py-2 px-4 border-b text-sm">0/3</td>
+                    <td class="py-2 px-4 border-b text-sm text-gray-500">Just now</td>
+                    <td class="py-2 px-4 border-b text-sm text-red-500"></td>
+                </tr>
+            `;
+        }
+
+        // Initial load
+        $(document).ready(function() {
+            fetchQueueStats();
+            setInterval(fetchQueueStats, 10000); // Auto refresh every 10s
+        });
+    </script>
+</body>
+</html>
